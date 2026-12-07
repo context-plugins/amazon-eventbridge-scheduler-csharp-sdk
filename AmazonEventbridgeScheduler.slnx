@@ -1,0 +1,5 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/AmazonEventbridgeScheduler/AmazonEventbridgeScheduler.csproj" />
+    </Folder>
+</Solution>
