@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,33 @@ catch (ApiException<CreateScheduleGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduleGroups.CreateScheduleGroupAsResult(new CreateScheduleGroupRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateScheduleGroupOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +97,8 @@ catch (ApiException<CreateScheduleGroupError> ex)
 **OnSuccess**: <code>[CreateScheduleGroupOutput](src/AmazonEventbridgeScheduler/Models/CreateScheduleGroupOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[CreateScheduleGroupError](src/AmazonEventbridgeScheduler/Errors/CreateScheduleGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateScheduleGroupOutput, CreateScheduleGroupError&gt;&gt; CreateScheduleGroupAsResult(CreateScheduleGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -121,6 +150,33 @@ catch (ApiException<DeleteScheduleGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduleGroups.DeleteScheduleGroupAsResult(new DeleteScheduleGroupRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -139,6 +195,8 @@ catch (ApiException<DeleteScheduleGroupError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[DeleteScheduleGroupError](src/AmazonEventbridgeScheduler/Errors/DeleteScheduleGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteScheduleGroupError&gt;&gt; DeleteScheduleGroupAsResult(DeleteScheduleGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -190,6 +248,33 @@ catch (ApiException<GetScheduleGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduleGroups.GetScheduleGroupAsResult(new GetScheduleGroupRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetScheduleGroupOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -208,6 +293,8 @@ catch (ApiException<GetScheduleGroupError> ex)
 **OnSuccess**: <code>[GetScheduleGroupOutput](src/AmazonEventbridgeScheduler/Models/GetScheduleGroupOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[GetScheduleGroupError](src/AmazonEventbridgeScheduler/Errors/GetScheduleGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetScheduleGroupOutput, GetScheduleGroupError&gt;&gt; GetScheduleGroupAsResult(GetScheduleGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -256,6 +343,30 @@ catch (ApiException<ListScheduleGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduleGroups.ListScheduleGroupsAsResult(new ListScheduleGroupsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListScheduleGroupsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -274,6 +385,8 @@ catch (ApiException<ListScheduleGroupsError> ex)
 **OnSuccess**: <code>[ListScheduleGroupsOutput](src/AmazonEventbridgeScheduler/Models/ListScheduleGroupsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[ListScheduleGroupsError](src/AmazonEventbridgeScheduler/Errors/ListScheduleGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListScheduleGroupsOutput, ListScheduleGroupsError&gt;&gt; ListScheduleGroupsAsResult(ListScheduleGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -326,6 +439,30 @@ catch (ApiException<CreateScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.CreateScheduleAsResult(new CreateScheduleRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateScheduleOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -344,6 +481,8 @@ catch (ApiException<CreateScheduleError> ex)
 **OnSuccess**: <code>[CreateScheduleOutput](src/AmazonEventbridgeScheduler/Models/CreateScheduleOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[CreateScheduleError](src/AmazonEventbridgeScheduler/Errors/CreateScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateScheduleOutput, CreateScheduleError&gt;&gt; CreateScheduleAsResult(CreateScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +531,30 @@ catch (ApiException<DeleteScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.DeleteScheduleAsResult(new DeleteScheduleRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +573,8 @@ catch (ApiException<DeleteScheduleError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[DeleteScheduleError](src/AmazonEventbridgeScheduler/Errors/DeleteScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteScheduleError&gt;&gt; DeleteScheduleAsResult(DeleteScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -458,6 +623,30 @@ catch (ApiException<GetScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.GetScheduleAsResult(new GetScheduleRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetScheduleOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -476,6 +665,8 @@ catch (ApiException<GetScheduleError> ex)
 **OnSuccess**: <code>[GetScheduleOutput](src/AmazonEventbridgeScheduler/Models/GetScheduleOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[GetScheduleError](src/AmazonEventbridgeScheduler/Errors/GetScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetScheduleOutput, GetScheduleError&gt;&gt; GetScheduleAsResult(GetScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -524,6 +715,30 @@ catch (ApiException<ListSchedulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.ListSchedulesAsResult(new ListSchedulesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSchedulesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -542,6 +757,8 @@ catch (ApiException<ListSchedulesError> ex)
 **OnSuccess**: <code>[ListSchedulesOutput](src/AmazonEventbridgeScheduler/Models/ListSchedulesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[ListSchedulesError](src/AmazonEventbridgeScheduler/Errors/ListSchedulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSchedulesOutput, ListSchedulesError&gt;&gt; ListSchedulesAsResult(ListSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -590,6 +807,30 @@ catch (ApiException<UpdateScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.UpdateScheduleAsResult(new UpdateScheduleRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateScheduleOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -608,6 +849,8 @@ catch (ApiException<UpdateScheduleError> ex)
 **OnSuccess**: <code>[UpdateScheduleOutput](src/AmazonEventbridgeScheduler/Models/UpdateScheduleOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[UpdateScheduleError](src/AmazonEventbridgeScheduler/Errors/UpdateScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateScheduleOutput, UpdateScheduleError&gt;&gt; UpdateScheduleAsResult(UpdateScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -663,6 +906,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -681,6 +951,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceOutput](src/AmazonEventbridgeScheduler/Models/ListTagsForResourceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEventbridgeScheduler/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceOutput, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -729,6 +1001,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -747,6 +1043,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEventbridgeScheduler/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -799,6 +1097,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -817,6 +1143,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgeScheduler/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEventbridgeScheduler/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
